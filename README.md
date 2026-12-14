@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Finance Tracker (Angular + Tailwind CSS)
 
 Desktop-first веб-приложение для учёта расходов. Finance Tracker позволяет
@@ -171,3 +172,4 @@ npm test
 ---
 
 Лицензия Учебный/личный проект. Используйте свободно.
+
