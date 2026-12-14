@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -7,6 +8,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('finance-tracker-fe');
-}
+
+export class App {}

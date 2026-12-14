@@ -1,0 +1,126 @@
+{
+  "transactions": [
+    {
+      "id": "b15d71c8-6b7d-4331-a966-09263b338cde",
+      "amount": 50,
+      "category": "food",
+      "description": "Lunch",
+      "isHighlighted": false,
+      "createdAt": "2026-05-05T12:34:56.789Z",
+      "updatedAt": "2026-05-05T12:34:56.789Z"
+    },
+    {
+      "amount": 434,
+      "category": "transport",
+      "description": "bus",
+      "id": "ETAO3-KzoE4",
+      "isHighlighted": true
+    },
+    {
+      "amount": 400,
+      "category": "food",
+      "description": "мясо",
+      "id": "BsTFTLMyxdA",
+      "isHighlighted": true
+    },
+    {
+      "amount": 343,
+      "category": "food",
+      "description": "павпв",
+      "id": "B4ABZgmBLWo"
+    },
+    {
+      "amount": 343,
+      "category": "shopping",
+      "description": "авап",
+      "id": "7pCf0PI6dKA"
+    },
+    {
+      "amount": 4234,
+      "category": "health",
+      "description": "ыа",
+      "id": "HqDbdoBe1NU"
+    },
+    {
+      "amount": 433,
+      "category": "health",
+      "description": "ыав",
+      "id": "bgK6oBc64ak"
+    },
+    {
+      "amount": 133,
+      "category": "bills",
+      "description": "ыаыва",
+      "id": "KpU__om-lb0"
+    },
+    {
+      "amount": 422,
+      "category": "shopping",
+      "description": "ыаывы",
+      "id": "mKjY4ZzE3Sw"
+    },
+    {
+      "amount": 322,
+      "category": "transport",
+      "description": "ыаа",
+      "id": "h-OEHeqdERA"
+    },
+    {
+      "amount": 434,
+      "category": "transport",
+      "description": "bus",
+      "id": "ETAO3-KzoE4",
+      "isHighlighted": false
+    },
+    {
+      "amount": 400,
+      "category": "food",
+      "description": "мясо",
+      "id": "BsTFTLMyxdA",
+      "isHighlighted": true
+    },
+    {
+      "amount": 343,
+      "category": "food",
+      "description": "павпв",
+      "id": "B4ABZgmBLWo"
+    },
+    {
+      "amount": 343,
+      "category": "shopping",
+      "description": "авап",
+      "id": "7pCf0PI6dKA"
+    },
+    {
+      "amount": 4234,
+      "category": "health",
+      "description": "ыа",
+      "id": "HqDbdoBe1NU"
+    },
+    {
+      "amount": 433,
+      "category": "health",
+      "description": "ыав",
+      "id": "bgK6oBc64ak"
+    },
+    {
+      "amount": 133,
+      "category": "bills",
+      "description": "ыаыва",
+      "id": "KpU__om-lb0"
+    },
+    {
+      "amount": 422,
+      "category": "shopping",
+      "description": "ыаывы",
+      "id": "mKjY4ZzE3Sw"
+    },
+    {
+      "amount": 322,
+      "category": "transport",
+      "description": "ыаа",
+      "id": "h-OEHeqdERA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
