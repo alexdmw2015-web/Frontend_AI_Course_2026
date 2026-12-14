@@ -1,0 +1,74 @@
+{
+  "hash": "167145a6",
+  "configHash": "cb5a0130",
+  "lockfileHash": "a3755505",
+  "browserHash": "5190ab3e",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "68700adc",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "8c5f22ba",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "695ab715",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "343ac175",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "5b5f3403",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "68a7d2be",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "_xhr-chunk-BbNsp3kE": {
+      "file": "_xhr-chunk-BbNsp3kE.js",
+      "isDynamicEntry": false
+    },
+    "common-D9wRTz8u": {
+      "file": "common-D9wRTz8u.js",
+      "isDynamicEntry": false
+    },
+    "core-CA5T-NvB": {
+      "file": "core-CA5T-NvB.js",
+      "isDynamicEntry": false
+    },
+    "createObject-Bu9pCsNR": {
+      "file": "createObject-Bu9pCsNR.js",
+      "isDynamicEntry": false
+    },
+    "from-CbvC88Df": {
+      "file": "from-CbvC88Df.js",
+      "isDynamicEntry": false
+    },
+    "http-DWH0Ea_C": {
+      "file": "http-DWH0Ea_C.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-COZtBMOF": {
+      "file": "platform-browser-COZtBMOF.js",
+      "isDynamicEntry": false
+    }
+  }
+}
