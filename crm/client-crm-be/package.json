@@ -1,0 +1,17 @@
+{
+  "name": "client-crm-be",
+  "version": "1.0.0",
+  "description": "Simple local CRM backend for frontend testing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "latest",
+    "express": "latest"
+  }
+}

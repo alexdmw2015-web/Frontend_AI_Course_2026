@@ -1,0 +1,44 @@
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 24px;
+}
+
+@keyframes shimmer {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.skeleton {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonHeader {
+  height: 16px;
+  width: 60%;
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.skeletonLine {
+  height: 12px;
+  width: 80%;
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.skeletonLineShort {
+  height: 12px;
+  width: 40%;
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}

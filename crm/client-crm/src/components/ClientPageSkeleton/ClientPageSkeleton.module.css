@@ -1,0 +1,200 @@
+@keyframes shimmer {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.skeleton {
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.block {
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Details variant */
+
+.detailsCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.detailsTitle {
+  height: 22px;
+  width: 180px;
+}
+
+.detailsSubtitle {
+  height: 15px;
+  width: 120px;
+  margin-top: 8px;
+}
+
+.detailsActions {
+  display: flex;
+  gap: 10px;
+}
+
+.detailsBadge {
+  height: 24px;
+  width: 64px;
+  border-radius: 999px;
+}
+
+.detailsButton {
+  height: 34px;
+  width: 96px;
+  border-radius: var(--radius-md);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 20px 0;
+}
+
+.fieldList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fieldRow {
+  display: flex;
+  gap: 12px;
+}
+
+.fieldLabel {
+  width: 140px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.fieldValue {
+  height: 14px;
+  width: 55%;
+}
+
+.timeline {
+  margin-top: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.timelineTitle {
+  height: 16px;
+  width: 140px;
+  margin-bottom: 16px;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.timelineIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+}
+
+.timelineLine {
+  height: 14px;
+  width: 70%;
+  margin-bottom: 6px;
+}
+
+.timelineLineShort {
+  height: 12px;
+  width: 40%;
+}
+
+/* Edit variant */
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.section {
+  padding: 22px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.sectionTitle {
+  height: 15px;
+  width: 160px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formLabel {
+  height: 12px;
+  width: 80px;
+}
+
+.formInput {
+  height: 38px;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.formTextarea {
+  height: 120px;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.actionButton {
+  height: 38px;
+  width: 100px;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

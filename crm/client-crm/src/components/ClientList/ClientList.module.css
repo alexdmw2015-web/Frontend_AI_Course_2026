@@ -1,0 +1,12 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 24px;
+}
+
+.error {
+  padding: 24px;
+  color: var(--color-status-archived);
+  font-size: 14px;
+}

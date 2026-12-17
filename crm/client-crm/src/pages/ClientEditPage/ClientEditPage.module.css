@@ -1,0 +1,52 @@
+.page {
+  width: 100%;
+  max-width: 820px;
+  padding: 24px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  color: var(--color-primary);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  opacity: 0.75;
+}
+
+.header {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.errorMessage {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  color: var(--color-status-archived);
+  background: var(--color-status-archived-bg);
+  border-radius: var(--radius-md);
+}

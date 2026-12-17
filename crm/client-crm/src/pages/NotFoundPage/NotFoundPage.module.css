@@ -1,0 +1,40 @@
+.page {
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.code {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--color-border);
+  line-height: 1;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  max-width: 300px;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.homeLink:hover {
+  text-decoration: underline;
+}

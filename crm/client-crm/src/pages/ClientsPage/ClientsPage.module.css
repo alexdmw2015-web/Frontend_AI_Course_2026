@@ -1,0 +1,56 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  padding: 24px 24px 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+}
+
+.searchWrapper {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.filterWrapper {
+  flex: 1;
+}
+
+.sortWrapper {
+  margin-left: auto;
+}
+
+.favoriteSection {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.favoriteTitle {
+  padding: 20px 24px 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resultsCount {
+  padding: 12px 24px 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
