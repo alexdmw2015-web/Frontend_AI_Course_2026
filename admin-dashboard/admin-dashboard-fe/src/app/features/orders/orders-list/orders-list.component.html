@@ -1,0 +1,243 @@
+<section class="space-y-5">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight text-zinc-900">Orders</h1>
+      <p class="mt-1 text-sm text-zinc-500">
+        @if (lastRefreshTime) {
+          Updated {{ lastRefreshTime }}
+        } @else {
+          Overview of all customer orders
+        }
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="refreshAll()"
+      class="btn btn-secondary"
+      [disabled]="loading || statsLoading"
+    >
+      <svg
+        lucideRefreshCw
+        size="16"
+        strokeWidth="2"
+        [class.animate-spin]="loading || statsLoading"
+      ></svg>
+      Refresh
+    </button>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    @if (statsLoading) {
+      @for (item of [1, 2, 3, 4]; track item) {
+        <div class="stat-card animate-pulse">
+          <div class="h-9 w-9 rounded-lg bg-zinc-200"></div>
+          <div class="mt-4 h-4 w-24 rounded bg-zinc-200"></div>
+          <div class="mt-3 h-7 w-20 rounded bg-zinc-200"></div>
+        </div>
+      }
+    } @else if (statsError) {
+      <div class="dashboard-card sm:col-span-2 xl:col-span-4">
+        <p class="text-sm text-rose-700">{{ statsError }}</p>
+      </div>
+    } @else {
+      <div class="stat-card">
+        <span class="stat-card-icon bg-zinc-100 text-zinc-700">
+          <svg lucidePackage size="18" strokeWidth="2"></svg>
+        </span>
+        <p class="stat-card-label">Total orders</p>
+        <p class="stat-card-value">{{ stats?.totalOrders || orders.length }}</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-card-icon bg-emerald-50 text-emerald-700">
+          <svg lucideCircleDollarSign size="18" strokeWidth="2"></svg>
+        </span>
+        <p class="stat-card-label">Revenue</p>
+        <p class="stat-card-value">{{ formatCurrency(stats?.totalRevenue || 0) }}</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-card-icon bg-amber-50 text-amber-700">
+          <svg lucideClock size="18" strokeWidth="2"></svg>
+        </span>
+        <p class="stat-card-label">Pending</p>
+        <p class="stat-card-value">{{ stats?.pendingOrders || getStatusStat('pending') }}</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-card-icon bg-rose-50 text-rose-700">
+          <svg lucideAlertTriangle size="18" strokeWidth="2"></svg>
+        </span>
+        <p class="stat-card-label">Urgent</p>
+        <p class="stat-card-value">{{ stats?.urgentOrders || stats?.byPriority?.urgent || 0 }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="dashboard-card">
+    <div class="grid gap-3 lg:grid-cols-[1.4fr_0.75fr_0.75fr_auto] lg:items-end">
+      <label class="input-group">
+        <span class="input-label">Search</span>
+        <span class="input-with-icon">
+          <svg lucideSearch size="16" strokeWidth="2" class="input-icon"></svg>
+          <input
+            type="search"
+            [formControl]="searchControl"
+            placeholder="Name, email, company or order #"
+            class="input-field input-field-icon"
+          />
+        </span>
+      </label>
+
+      <label class="input-group">
+        <span class="input-label">Status</span>
+        <select [formControl]="statusControl" class="input-field">
+          <option value="all">All statuses</option>
+          @for (status of statusOptions; track status) {
+            <option [value]="status">{{ getStatusLabel(status) }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="input-group">
+        <span class="input-label">Priority</span>
+        <select [formControl]="priorityControl" class="input-field">
+          <option value="all">All priorities</option>
+          @for (priority of priorityOptions; track priority) {
+            <option [value]="priority">{{ getPriorityLabel(priority) }}</option>
+          }
+        </select>
+      </label>
+
+      <button type="button" (click)="clearFilters()" class="btn btn-ghost lg:mb-0.5">
+        <svg lucideX size="16" strokeWidth="2"></svg>
+        Clear
+      </button>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-error">
+      <p>{{ errorMessage }}</p>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="loadOrders()">Retry</button>
+    </div>
+  }
+
+  <div class="dashboard-card overflow-hidden p-0">
+    @if (loading) {
+      <div class="space-y-3 p-4">
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <div class="h-14 animate-pulse rounded-lg bg-zinc-100"></div>
+        }
+      </div>
+    } @else if (!visibleOrders.length) {
+      <div class="px-6 py-14 text-center">
+        <p class="font-medium text-zinc-900">No orders found</p>
+        <p class="mt-1 text-sm text-zinc-500">Try adjusting your search or filters.</p>
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="data-table min-w-full">
+          <thead>
+            <tr>
+              <th scope="col" class="table-heading">
+                <button type="button" (click)="setSort('customerName')" class="sort-button">
+                  Customer <span>{{ getSortIndicator('customerName') }}</span>
+                </button>
+              </th>
+              <th scope="col" class="table-heading">
+                <button type="button" (click)="setSort('orderNumber')" class="sort-button">
+                  Order <span>{{ getSortIndicator('orderNumber') }}</span>
+                </button>
+              </th>
+              <th scope="col" class="table-heading">
+                <button type="button" (click)="setSort('status')" class="sort-button">
+                  Status <span>{{ getSortIndicator('status') }}</span>
+                </button>
+              </th>
+              <th scope="col" class="table-heading">
+                <button type="button" (click)="setSort('priority')" class="sort-button">
+                  Priority <span>{{ getSortIndicator('priority') }}</span>
+                </button>
+              </th>
+              <th scope="col" class="table-heading text-right">
+                <button type="button" (click)="setSort('total')" class="sort-button ml-auto">
+                  Total <span>{{ getSortIndicator('total') }}</span>
+                </button>
+              </th>
+              <th scope="col" class="table-heading">
+                <button type="button" (click)="setSort('createdAt')" class="sort-button">
+                  Created <span>{{ getSortIndicator('createdAt') }}</span>
+                </button>
+              </th>
+              <th scope="col" class="table-heading text-right"></th>
+            </tr>
+          </thead>
+          <tbody class="bg-white">
+            @for (order of visibleOrders; track trackOrder($index, order)) {
+              <tr>
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="avatar">{{ order.customerInitials || '?' }}</span>
+                    <div class="min-w-0">
+                      <p class="font-medium text-zinc-900">{{ order.customerName }}</p>
+                      @if (getCustomerSubtitle(order); as subtitle) {
+                        <p class="truncate text-sm text-zinc-500">{{ subtitle }}</p>
+                      }
+                    </div>
+                  </div>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-sm font-medium text-zinc-700">
+                  {{ order.orderNumber }}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <select
+                    class="pill-select {{ getStatusClass(order.status) }}"
+                    [ngModel]="order.status"
+                    (ngModelChange)="onStatusChange(order, $event)"
+                    [ngModelOptions]="{ standalone: true }"
+                    [disabled]="updatingOrderId === order.id"
+                    [attr.aria-label]="'Change status for order ' + order.orderNumber"
+                  >
+                    @for (status of statusOptions; track status) {
+                      <option [value]="status">{{ getStatusLabel(status) }}</option>
+                    }
+                  </select>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <select
+                    class="pill-select {{ getPriorityClass(order.priority) }}"
+                    [ngModel]="order.priority"
+                    (ngModelChange)="onPriorityChange(order, $event)"
+                    [ngModelOptions]="{ standalone: true }"
+                    [disabled]="updatingOrderId === order.id"
+                    [attr.aria-label]="'Change priority for order ' + order.orderNumber"
+                  >
+                    @for (priority of priorityOptions; track priority) {
+                      <option [value]="priority">{{ getPriorityLabel(priority) }}</option>
+                    }
+                  </select>
+                </td>
+                <td
+                  class="whitespace-nowrap px-4 py-3.5 text-right text-sm font-medium tabular-nums text-zinc-900"
+                >
+                  {{ formatCurrency(order.total) }}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-sm text-zinc-600">
+                  {{ formatDate(order.createdAt) }}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <a [routerLink]="['/orders', order.id]" class="btn btn-ghost btn-sm">
+                    <svg lucideEye size="16" strokeWidth="2"></svg>
+                    View
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>
