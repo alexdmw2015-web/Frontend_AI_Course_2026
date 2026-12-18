@@ -1,0 +1,212 @@
+@if (isLoading()) {
+  <app-loading-spinner message="Loading trip details..." />
+} @else if (hasError() || !trip()) {
+  <app-empty-state
+    icon="🗺"
+    title="Trip not found"
+    description="This trip may have been removed or the link is incorrect."
+  />
+  <a routerLink="/trips" class="mt-4 inline-block text-sm font-medium text-teal-800 hover:underline">← Back to trips</a>
+} @else {
+  @let t = trip()!;
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <a routerLink="/trips" class="inline-flex items-center gap-1 text-sm font-medium text-stone-500 transition hover:text-teal-800">
+      ← Back to trips
+    </a>
+    <a
+      [routerLink]="['/trips', t.id, 'edit']"
+      class="inline-flex items-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 shadow-sm ring-1 ring-stone-200 transition hover:bg-stone-50"
+    >
+      Edit trip
+    </a>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl bg-white shadow-md shadow-stone-200/60 ring-1 ring-stone-200/80">
+    <div class="relative aspect-[21/9] overflow-hidden bg-stone-100">
+      <app-trip-cover-image
+        [src]="t.image"
+        [alt]="t.title"
+        [city]="t.city"
+        [country]="t.country"
+        [zoomOnHover]="false"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+      <div class="absolute top-4 right-4">
+        <app-favorite-button
+          [tripId]="t.id"
+          [isFavorite]="t.isFavorite"
+          [overlay]="true"
+          (favoriteChange)="onFavoriteChange($event)"
+        />
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="text-3xl font-bold tracking-tight text-white drop-shadow-md sm:text-4xl">{{ t.title }}</h1>
+          <app-status-badge [status]="t.status" />
+        </div>
+        <p class="mt-2 text-lg text-white/90">{{ t.city }}, {{ t.country }}</p>
+      </div>
+    </div>
+
+    <div class="p-6 lg:p-8">
+      <div class="flex flex-col gap-6 border-b border-stone-100 pb-6 lg:flex-row lg:items-start lg:justify-between">
+        <div>
+          <p class="text-sm text-stone-500">
+            {{ formatDate(t.startDate) }} – {{ formatDate(t.endDate) }}
+            · {{ getTripDurationDays() }} days
+          </p>
+          <p class="mt-4 max-w-2xl leading-relaxed text-stone-600">{{ t.description }}</p>
+        </div>
+        <div class="min-w-[220px] rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/80">
+          <label class="text-xs font-semibold uppercase tracking-wider text-stone-400">Trip status</label>
+          <select
+            [value]="t.status"
+            (change)="onStatusChange($event)"
+            class="mt-2 w-full rounded-lg border-0 bg-white px-3 py-2.5 text-sm ring-1 ring-stone-200 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+          >
+            @for (s of statuses; track s) {
+              <option [value]="s">{{ statusLabels[s] }}</option>
+            }
+          </select>
+          <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-stone-400">Budget</p>
+          <p class="mt-1 text-2xl font-bold tabular-nums text-teal-800">{{ formatBudget(t.budget) }}</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <div class="mb-5 flex gap-1 rounded-xl bg-stone-100 p-1">
+            <button
+              type="button"
+              (click)="activeTab = 'activities'"
+              class="flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+              [class.bg-white]="activeTab === 'activities'"
+              [class.text-teal-800]="activeTab === 'activities'"
+              [class.shadow-sm]="activeTab === 'activities'"
+              [class.text-stone-500]="activeTab !== 'activities'"
+            >
+              Activities
+            </button>
+            <button
+              type="button"
+              (click)="activeTab = 'plan'"
+              class="flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+              [class.bg-white]="activeTab === 'plan'"
+              [class.text-teal-800]="activeTab === 'plan'"
+              [class.shadow-sm]="activeTab === 'plan'"
+              [class.text-stone-500]="activeTab !== 'plan'"
+            >
+              Day plan
+            </button>
+            <button
+              type="button"
+              (click)="activeTab = 'notes'"
+              class="flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+              [class.bg-white]="activeTab === 'notes'"
+              [class.text-teal-800]="activeTab === 'notes'"
+              [class.shadow-sm]="activeTab === 'notes'"
+              [class.text-stone-500]="activeTab !== 'notes'"
+            >
+              Notes
+            </button>
+          </div>
+
+          @if (activeTab === 'activities') {
+            @if (isLoadingActivities()) {
+              <p class="text-sm text-stone-400 animate-pulse">Loading activities...</p>
+            } @else if (activitiesForDisplay().length === 0) {
+              <app-empty-state icon="📋" title="No activities" description="No activities planned for this trip yet." />
+            } @else {
+              <ul class="space-y-3">
+                @for (activity of activitiesForDisplay(); track activity.id) {
+                  <li class="flex items-start gap-4 rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/80">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-100 text-sm font-bold text-teal-800">
+                      D{{ activity.day }}
+                    </span>
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-stone-900">{{ activity.title }}</h4>
+                      @if (activity.location) {
+                        <p class="text-sm text-stone-500">{{ activity.location }}</p>
+                      }
+                      @if (activity.time) {
+                        <p class="mt-1 text-xs text-stone-400">{{ activity.time }}</p>
+                      }
+                    </div>
+                    @if (activity.cost !== undefined && activity.cost > 0) {
+                      <span class="text-sm font-semibold tabular-nums text-stone-700">${{ activity.cost }}</span>
+                    } @else {
+                      <span class="text-sm font-medium text-emerald-600">Free</span>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          }
+
+          @if (activeTab === 'plan') {
+            @if (activitiesByDay().length === 0) {
+              <app-empty-state icon="📅" title="No day plan" description="Add activities with day numbers to build your itinerary." />
+            } @else {
+              <div class="space-y-4">
+                @for (dayGroup of activitiesByDay(); track dayGroup.day) {
+                  <div class="overflow-hidden rounded-xl ring-1 ring-stone-200/80">
+                    <div class="bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white">
+                      Day {{ dayGroup.day }}
+                    </div>
+                    <ul class="divide-y divide-stone-100 bg-white">
+                      @for (item of dayGroup.items; track item.id) {
+                        <li class="flex items-center justify-between px-4 py-3">
+                          <div>
+                            <span class="font-medium text-stone-900">{{ item.title }}</span>
+                            @if (item.time) {
+                              <span class="ml-2 text-xs text-stone-400">{{ item.time }}</span>
+                            }
+                          </div>
+                          @if (item.location) {
+                            <span class="text-xs text-stone-500">{{ item.location }}</span>
+                          }
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            }
+          }
+
+          @if (activeTab === 'notes') {
+            <div class="rounded-xl bg-stone-50 p-5 ring-1 ring-stone-200/80">
+              <label class="mb-2 block text-sm font-semibold text-stone-700">Your notes</label>
+              <textarea
+                [formControl]="notesControl"
+                rows="6"
+                placeholder="Add packing lists, reminders, tips..."
+                class="w-full rounded-xl border-0 bg-white px-4 py-3 text-sm ring-1 ring-stone-200 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+              ></textarea>
+              @if (notesControl.errors?.['maxlength']) {
+                <p class="mt-1 text-xs text-red-500">Notes must be under 2000 characters</p>
+              }
+              <div class="mt-4 flex items-center gap-3">
+                <button
+                  type="button"
+                  (click)="saveNotes()"
+                  [disabled]="isSavingNotes() || notesControl.invalid"
+                  class="rounded-xl bg-teal-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-900 disabled:opacity-50"
+                >
+                  @if (isSavingNotes()) { Saving... } @else { Save notes }
+                </button>
+                @if (notesSaved()) {
+                  <span class="text-sm font-medium text-emerald-600">Saved!</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="space-y-4">
+          <app-weather-block [weather]="weather() ?? t.weatherSummary" [loading]="isLoadingWeather()" />
+        </div>
+      </div>
+    </div>
+  </div>
+}

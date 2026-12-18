@@ -1,0 +1,181 @@
+
+<div class="space-y-8">
+
+  <!-- Page header -->
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-700/80">
+        Your journeys
+      </p>
+
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+        My Trips
+      </h1>
+
+      <p class="mt-2 max-w-lg text-sm leading-relaxed text-stone-500">
+        Plan and manage your upcoming adventures
+      </p>
+    </div>
+
+    <a
+      routerLink="/trips/new"
+      class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-teal-900/15 transition hover:bg-teal-900 hover:shadow-lg"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        class="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path
+          d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"
+        />
+      </svg>
+
+      New trip
+    </a>
+  </header>
+
+  <!-- Search and filters -->
+  <section class="rounded-2xl bg-white p-5 shadow-sm shadow-stone-200/60 ring-1 ring-stone-200/80 sm:p-6">
+
+    <div class="mb-4 flex items-center gap-2">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        class="h-4 w-4 text-stone-400"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"
+          clip-rule="evenodd"
+        />
+      </svg>
+
+      <span class="text-sm font-medium text-stone-700">
+        Search & filter
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end">
+
+      <!-- Search input -->
+      <div class="flex-1">
+        <input
+          type="text"
+          [formControl]="searchControl"
+          placeholder="Search by city, country, or title..."
+          aria-label="Search trips"
+          class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+        />
+      </div>
+
+      <!-- Filter controls -->
+      <form
+        [formGroup]="filterForm"
+        class="flex flex-wrap gap-3"
+      >
+        <input
+          formControlName="country"
+          placeholder="Country"
+          aria-label="Filter by country"
+          class="min-w-[120px] rounded-xl border-0 bg-stone-50 px-3 py-3 text-sm ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+        />
+
+        <select
+          formControlName="status"
+          aria-label="Filter by status"
+          class="rounded-xl border-0 bg-stone-50 px-3 py-3 text-sm ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+        >
+          <option value="">All statuses</option>
+
+          @for (status of statuses; track status) {
+            <option [value]="status">
+              {{ status }}
+            </option>
+          }
+        </select>
+
+        <input
+          type="number"
+          formControlName="minBudget"
+          placeholder="Min $"
+          aria-label="Minimum budget"
+          class="w-24 rounded-xl border-0 bg-stone-50 px-3 py-3 text-sm ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+        />
+
+        <input
+          type="number"
+          formControlName="maxBudget"
+          placeholder="Max $"
+          aria-label="Maximum budget"
+          class="w-24 rounded-xl border-0 bg-stone-50 px-3 py-3 text-sm ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+        />
+      </form>
+
+      <!-- Reset filters -->
+      @if (hasActiveFilters()) {
+        <button
+          type="button"
+          (click)="resetFilters()"
+          class="rounded-xl px-4 py-3 text-sm font-medium text-stone-600 ring-1 ring-stone-200 transition hover:bg-stone-50"
+        >
+          Clear
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Trips content -->
+<!-- Trips content -->
+<section
+  aria-live="polite"
+  [attr.aria-busy]="isLoading()"
+>
+  @if (isLoading()) {
+    <app-loading-spinner message="Loading trips..." />
+  } @else if (hasError()) {
+    <app-empty-state
+      icon="⚠️"
+      title="Something went wrong"
+      description="Could not load trips. Make sure the API server is running on port 3000."
+    />
+  } @else if (visibleTrips().length === 0) {
+    <app-empty-state
+      icon="🧳"
+      title="No trips found"
+      description="Try a different search term or adjust your filters to see more results."
+    />
+  } @else {
+
+      <!-- Results summary -->
+      <p class="mb-5 text-sm text-stone-500">
+        Showing
+        <span class="font-semibold text-stone-700">
+          {{ visibleTrips().length }}
+        </span>
+
+        @if (totalCount() !== visibleTrips().length) {
+          of {{ totalCount() }}
+        }
+
+        trips
+      </p>
+
+      <!-- Trips grid -->
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        @for (trip of visibleTrips(); track trip.id) {
+          <app-trip-card
+            [trip]="trip"
+            (favoriteChange)="onFavoriteChange(trip.id, $event)"
+          />
+        }
+      </div>
+    }
+  </section>
+
+</div>

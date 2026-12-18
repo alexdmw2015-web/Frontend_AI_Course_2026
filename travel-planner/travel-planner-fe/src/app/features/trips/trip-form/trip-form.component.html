@@ -1,0 +1,99 @@
+<div>
+  <a routerLink="/trips" class="mb-6 inline-flex items-center gap-1 text-sm font-medium text-stone-500 hover:text-teal-800">
+    ← Back to trips
+  </a>
+
+  <div class="mb-8">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-700/80">
+      @if (isEditMode()) { Edit } @else { New }
+    </p>
+    <h1 class="mt-1 text-3xl font-bold tracking-tight text-stone-900">{{ pageTitle() }}</h1>
+    <p class="mt-2 text-sm text-stone-500">
+      @if (isEditMode()) {
+        Update your trip details below.
+      } @else {
+        Fill in the details to add a new trip to your planner.
+      }
+    </p>
+  </div>
+
+  @if (isLoading()) {
+    <app-loading-spinner message="Loading trip..." />
+  } @else {
+    <form
+      [formGroup]="tripForm"
+      (ngSubmit)="submit()"
+      class="rounded-2xl bg-white p-6 shadow-md shadow-stone-200/60 ring-1 ring-stone-200/80 lg:p-8"
+    >
+      @if (errorMessage()) {
+        <div class="mb-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-200/80">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="md:col-span-2">
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">Trip title *</label>
+          <input formControlName="title" type="text" placeholder="e.g. Summer in Lisbon" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30" />
+          @if (tripForm.get('title')?.invalid && tripForm.get('title')?.touched) {
+            <p class="mt-1 text-xs text-red-500">Title is required</p>
+          }
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">Country *</label>
+          <input formControlName="country" type="text" placeholder="e.g. Portugal" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30" />
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">City *</label>
+          <input formControlName="city" type="text" placeholder="e.g. Lisbon" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30" />
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">Start date *</label>
+          <input formControlName="startDate" type="date" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30" />
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">End date *</label>
+          <input formControlName="endDate" type="date" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30" />
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">Status</label>
+          <select formControlName="status" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30">
+            @for (s of statuses; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">Budget (USD)</label>
+          <input formControlName="budget" type="number" min="0" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30" />
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">Cover image URL</label>
+          <input formControlName="image" type="url" placeholder="https://..." class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30" />
+          <p class="mt-1.5 text-xs text-stone-400">Paste a link to a travel photo — a gradient placeholder shows if the image fails to load</p>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="mb-1.5 block text-sm font-semibold text-stone-700">Description</label>
+          <textarea formControlName="description" rows="4" placeholder="What do you want to do on this trip?" class="w-full rounded-xl border-0 bg-stone-50 px-4 py-3 text-sm text-stone-800 ring-1 ring-stone-200 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3 border-t border-stone-100 pt-6">
+        <button type="submit" [disabled]="isSaving() || tripForm.invalid" class="rounded-xl bg-teal-800 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-900 disabled:opacity-50">
+          {{ submitLabel() }}
+        </button>
+        <button type="button" (click)="cancel()" class="rounded-xl px-6 py-2.5 text-sm font-semibold text-stone-600 ring-1 ring-stone-200 transition hover:bg-stone-50">
+          Cancel
+        </button>
+      </div>
+    </form>
+  }
+</div>
