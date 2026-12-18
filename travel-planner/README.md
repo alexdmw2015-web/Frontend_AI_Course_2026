@@ -1,50 +1,50 @@
-# Travel Planner
+# Планировщик путешествий
 
-A travel-planning application with an Angular frontend and an Express API.
+Приложение для планирования путешествий с фронтендом на Angular и API на Express.
 
-## Project structure
+## Структура проекта
 
 ```text
 travel-planner/
 ├── travel-planner-fe/
 │   ├── src/app/
-│   │   ├── core/                 # API services, models, and shared constants
+│   │   ├── core/                 # API-сервисы, модели и общие константы
 │   │   ├── features/
-│   │   │   ├── trips/            # Trip list, details, and create/edit form
-│   │   │   └── favorites/        # Favorites page
-│   │   └── shared/components/    # Reusable UI components
-│   ├── src/environments/         # Frontend API base URL
+│   │   │   ├── trips/            # Список и подробная информация о поездках, форма создания и редактирования
+│   │   │   └── favorites/        # Страница избранного
+│   │   └── shared/components/    # Переиспользуемые компоненты интерфейса
+│   ├── src/environments/         # Базовый URL API для фронтенда
 │   ├── public/
 │   ├── angular.json
-│   └── postcss.config.json      # Tailwind CSS v4 PostCSS plugin
+│   └── postcss.config.json      # Плагин Tailwind CSS v4 для PostCSS
 └── travel-planner-be/
     ├── src/
-    │   ├── controllers/         # HTTP request/response handling
-    │   ├── data/                # Initial mock trips
+    │   ├── controllers/         # Обработка HTTP-запросов и формирование ответов
+    │   ├── data/                # Исходные демонстрационные поездки
     │   ├── middleware/
-    │   ├── routes/              # Express API routes
-    │   ├── services/            # Trip search, filtering, and operations
-    │   └── store/               # In-memory trip store
+    │   ├── routes/              # Маршруты API на Express
+    │   ├── services/            # Поиск, фильтрация и операции с поездками
+    │   └── store/               # Хранилище поездок в памяти
     └── server.js
 ```
 
-The frontend uses standalone Angular components and lazy-loaded routes. The backend separates routes, controllers, services, and storage.
+Фронтенд использует автономные компоненты Angular и маршруты с ленивой загрузкой. Бэкенд разделяет маршруты, контроллеры, сервисы и хранение данных.
 
-## Business logic
+## Бизнес-логика
 
-- Trips have a title, destination, dates, status, budget, image URL, notes, activities, weather summary, and favorite state.
-- Supported statuses are `planned`, `ongoing`, `completed`, and `cancelled`.
-- The trip list supports text search and country, status, and budget filters. Search and selected filters are sent together to the API.
-- Cancelled trips are hidden from the trip list. The API's total-result metadata can still include cancelled trips.
-- Trip details provide status updates, favorites, weather, activities grouped into a day plan, and editable notes.
-- Trips are seeded from mock data and stored in memory. Changes made through the API are not persisted across backend restarts.
-- Sample cover images are external Unsplash URLs.
+- Поездка содержит название, место назначения, даты, статус, бюджет, URL изображения, заметки, активности, сводку о погоде и признак избранного.
+- Поддерживаются статусы `planned` (запланирована), `ongoing` (в процессе), `completed` (завершена) и `cancelled` (отменена).
+- В списке поездок доступны текстовый поиск и фильтры по стране, статусу и бюджету. Поисковый запрос и выбранные фильтры отправляются в API вместе.
+- Отменённые поездки скрыты в списке. При этом метаданные API об общем количестве результатов могут учитывать и отменённые поездки.
+- На странице поездки можно изменить статус, добавить её в избранное, просмотреть погоду и активности, сгруппированные по дням, а также редактировать заметки.
+- Начальные данные поездок загружаются из демонстрационного набора и хранятся в памяти. Изменения, внесённые через API, не сохраняются после перезапуска бэкенда.
+- Демонстрационные изображения поездок загружаются с Unsplash.
 
-The API is mounted at `/api`. It provides trip listing and search, trip creation and updates, status changes, activities, weather, notes, and favorite operations.
+API доступно по префиксу `/api`. Оно поддерживает получение списка и поиск поездок, создание и обновление поездок, изменение статуса, работу с активностями, погодой, заметками и избранным.
 
-## Run locally
+## Локальный запуск
 
-Requires Node.js and npm. Start the backend and frontend in separate terminals.
+Для запуска требуются Node.js и npm. Запустите бэкенд и фронтенд в отдельных терминалах.
 
 ```bash
 cd travel-planner-be
@@ -52,7 +52,7 @@ npm install
 npm start
 ```
 
-The API listens on `http://localhost:3000`. In another terminal:
+API будет доступно по адресу `http://localhost:3000`. В другом терминале запустите фронтенд:
 
 ```bash
 cd travel-planner-fe
@@ -60,37 +60,48 @@ npm install
 npm start
 ```
 
-The frontend runs at `http://localhost:4200`; its development proxy forwards `/api` requests to the backend.
+Фронтенд будет доступен по адресу `http://localhost:4200`; прокси для разработки перенаправляет запросы `/api` на бэкенд.
 
-## Build and tests
+## Сборка и тесты
 
-From `travel-planner-fe`:
+Выполняйте команды из папки `travel-planner-fe`:
 
 ```bash
 npm test -- --watch=false
 npm run build -- --configuration development
 ```
 
-From `travel-planner-be`, run the API with `npm start` or `npm run dev`. The backend package currently does not define a test script.
+Чтобы запустить API, перейдите в `travel-planner-be` и выполните `npm start` или `npm run dev`. В пакете бэкенда пока не настроена команда для запуска тестов.
 
-## Recent refactoring
+## Проведённый рефакторинг
 
-### Trip details
+Ниже перечислены конкретные изменения, их назначение и затронутые файлы. Публичные методы компонентов и общая архитектура приложения сохранены. Поведение списка изменено только в согласованных пунктах: поиск теперь применяется вместе с фильтрами, а отменённые поездки скрываются из списка.
 
-- [trip-detail.component.ts](./travel-planner-fe/src/app/features/trips/trip-detail/trip-detail.component.ts) now derives the displayed activity list and day groups with Angular computed signals. Existing helper methods remain available, preserving the component's public methods.
-- [trip-detail.component.html](./travel-planner-fe/src/app/features/trips/trip-detail/trip-detail.component.html) reads the derived values directly, avoiding repeated activity grouping during template checks.
-- [trip-detail.component.spec.ts](./travel-planner-fe/src/app/features/trips/trip-detail/trip-detail.component.spec.ts) covers activity-source fallback, grouping order, status updates, and note saving.
+### Подробная информация о поездке и форматирование бюджета
 
-### Trip list and API queries
+| Файл | Что изменено | Зачем |
+|---|---|---|
+| [trip-detail.component.ts](./travel-planner-fe/src/app/features/trips/trip-detail/trip-detail.component.ts) | Список отображаемых активностей и их группировка по дням вынесены в вычисляемые сигналы Angular. Существующие вспомогательные методы сохранены. Форматирование бюджета делегировано общей функции. | Не вычислять повторно производные данные в шаблоне и не дублировать форматирование валюты, не меняя публичные методы компонента. |
+| [trip-detail.component.html](./travel-planner-fe/src/app/features/trips/trip-detail/trip-detail.component.html) | Шаблон использует вычисленные сигналы для списка активностей и групп по дням. | Сделать зависимости шаблона явными и избежать повторной группировки активностей при проверках шаблона. |
+| [format-budget.ts](./travel-planner-fe/src/app/shared/utils/format-budget.ts) | Добавлена общая функция форматирования бюджета в долларах США. | Использовать единый формат в карточках и на странице подробной информации о поездке. |
+| [trip-card.component.ts](./travel-planner-fe/src/app/shared/components/trip-card/trip-card.component.ts) | Карточка поездки использует общую функцию форматирования бюджета. | Убрать отдельную реализацию форматирования из карточки. |
+| [trip-detail.component.spec.ts](./travel-planner-fe/src/app/features/trips/trip-detail/trip-detail.component.spec.ts) | Добавлены проверки резервного источника активностей, их группировки и порядка, обновления статуса и сохранения заметок. | Проверить важные сценарии страницы поездки после изменений. |
+| [format-budget.spec.ts](./travel-planner-fe/src/app/shared/utils/format-budget.spec.ts) | Добавлены проверки форматирования валюты и округления. | Зафиксировать ожидаемый формат бюджета для повторного использования. |
 
-- [trip-list.component.ts](./travel-planner-fe/src/app/features/trips/trip-list/trip-list.component.ts) now sends search and active filters together, relies on the API for country filtering, and exposes a derived list that excludes cancelled trips.
-- [trip-list.component.html](./travel-planner-fe/src/app/features/trips/trip-list/trip-list.component.html) uses that visible list for cards, the empty state, and the displayed result count.
-- [trip-list.component.spec.ts](./travel-planner-fe/src/app/features/trips/trip-list/trip-list.component.spec.ts) covers search/filter requests and cancelled-trip visibility.
-- [trip-api.service.ts](./travel-planner-fe/src/app/core/services/trip-api.service.ts) shares query-parameter serialization between listing and search requests. The existing backend search route already accepts these filters, so no backend API route changes were needed.
-- [trip-api.service.spec.ts](./travel-planner-fe/src/app/core/services/trip-api.service.spec.ts) verifies that search and filter parameters are serialized together.
+### Список поездок и параметры запросов
 
-### Shared formatting and Tailwind
+| Файл | Что изменено | Зачем |
+|---|---|---|
+| [trip-list.component.ts](./travel-planner-fe/src/app/features/trips/trip-list/trip-list.component.ts) | Поисковый запрос отправляется вместе с выбранными фильтрами. Фильтрация по стране выполняется API. Добавлен вычисляемый список, исключающий отменённые поездки. | Применять поиск и фильтры одновременно и централизовать формирование списка, который показывается пользователю. |
+| [trip-list.component.html](./travel-planner-fe/src/app/features/trips/trip-list/trip-list.component.html) | Карточки, сообщение о пустом списке и отображаемое количество используют список без отменённых поездок. | Не показывать отменённые поездки ни в результатах, ни в пустом состоянии. Метаданные `totalCount` от API при этом не меняются и могут учитывать отменённые поездки. |
+| [trip-api.service.ts](./travel-planner-fe/src/app/core/services/trip-api.service.ts) | Сериализация параметров запроса вынесена в общую логику для получения списка и поиска. Метод `searchTrips` сохраняет совместимость с вызовами, передающими только поисковую строку, и дополнительно принимает фильтры. | Не дублировать сборку параметров URL и корректно передавать поиск вместе с фильтрами. |
+| [trip-list.component.spec.ts](./travel-planner-fe/src/app/features/trips/trip-list/trip-list.component.spec.ts) | Добавлены проверки запросов с поиском и фильтрами, отображения без отменённых поездок и пустого состояния, когда все полученные поездки отменены. | Проверить согласованную логику списка и её граничный сценарий. |
+| [trip-api.service.spec.ts](./travel-planner-fe/src/app/core/services/trip-api.service.spec.ts) | Добавлена проверка совместной передачи и сериализации параметров поиска и фильтров. | Убедиться, что параметры не теряются при формировании API-запроса. |
 
-- [format-budget.ts](./travel-planner-fe/src/app/shared/utils/format-budget.ts) centralizes USD budget formatting used by [TripDetailComponent](./travel-planner-fe/src/app/features/trips/trip-detail/trip-detail.component.ts) and [TripCardComponent](./travel-planner-fe/src/app/shared/components/trip-card/trip-card.component.ts).
-- [format-budget.spec.ts](./travel-planner-fe/src/app/shared/utils/format-budget.spec.ts) covers currency formatting and rounding.
-- [postcss.config.json](./travel-planner-fe/postcss.config.json) enables the Tailwind CSS v4 PostCSS plugin.
+Изменения маршрута поиска на бэкенде не потребовались: существующий API уже принимает фильтры.
+
+### Настройка Tailwind CSS
+
+| Файл | Что изменено | Зачем |
+|---|---|---|
+| [postcss.config.json](./travel-planner-fe/postcss.config.json) | Подключён плагин Tailwind CSS v4 для PostCSS. | Обеспечить обработку Tailwind CSS при сборке фронтенда. |
